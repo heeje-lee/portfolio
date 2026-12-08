@@ -256,6 +256,7 @@ video[data-hover] { object-fit: cover; background: #f1f1ef; cursor: pointer; }
 .inline-fig.sized { margin-left: auto; margin-right: auto; }
 /* pictures side by side, all the same height, wider than the text column */
 .inline-row { --fw: min(calc(100vw - 48px), var(--video-w)); width: var(--fw); margin: 2.6em 0 2.6em calc(50% - var(--fw) / 2); }
+.inline-vid { display: block; width: 100%; height: auto; background: #111; }
 .inline-row .row-imgs { display: grid; gap: 12px; align-items: start; }
 .inline-row img { display: block; width: 100%; height: auto; }
 .fine.note { font-size: 11px; color: #8a8a8a; font-style: italic; margin: calc(var(--unit) * 8) 0 0; line-height: 1.6; }
@@ -383,6 +384,139 @@ const SITE = {
    video: put an .mp4 in a /videos folder and set src: "videos/name.mp4",
           or paste a YouTube / Vimeo link as src. r is the video's shape (16/9 for most videos). */
 const PROJECTS = [
+  {
+    slug: "danceclub", title: "DanceClub", year: "2026",
+    type: "Tangible Wearables Project · Tangible User Interfaces @ UC Berkeley (Team of 5)",
+    role: "Team Design Project (Semester Long) · Technical Developer, Physical Prototyper, Software Visual Developer",
+    tools: "QT Py ESP32-S3, Accelerometer, NeoPixels, TouchDesigner, MadMapper, Projection Mapping",
+    summary: "A wearable and spatial installation that turns movement on the dance floor into shared light and color, promoting human connection through movement.",
+    hero: { src: "images/danceclub_concept.jpg", r: "1590/1186", w: "720px", alt: "DanceClub concept sketches", caption: "Concept sketches: dancers' colors reflected onto silks overhead" },
+    cover: { src: "images/danceclub_concept.jpg", r: "1590/1186" },
+    sections: [
+      { label: "Overview", text: [
+        { quote: "How might we promote _**human connection through movement**_ in dance clubs?" },
+        "DanceClub is a _**tangible wearables project**_ and _**spatial installation**_ for the dance floor. Every person who walks into the club wears a _**light-up bracelet with their own color**_. As they dance, their color is reflected onto _**large waving silks hung across the ceiling**_, so the room itself becomes a living picture of who is moving, who is dancing together, and how the energy of the night is changing.",
+        "The project was designed with Isabella Fiorante, Edna Ho, Danlin Huang, and Jordan Panzier for UC Berkeley’s Tangible User Interfaces course."
+      ] },
+      { label: "Ideation", text: [
+        "We started by defining the two ideas at the heart of the project, _**human connection**_ and _**movement**_, and looking at how sound and visuals already shape the feeling of a club. Instead of designing a single object at the center of the room, we asked:",
+        { quote: "How can we create an _**entire space**_ that promotes and mirrors human connection?" }
+      ] },
+      { label: "Concept", text: [
+        "DanceClub works on two levels. The _**bracelet is the primary interface**_: it sits on every wrist, it is personal and tangible, and it highlights individuals rather than areas. The _**space is the secondary interface**_: ambient lighting on the periphery, where the fabric reflects the _**collective vibe**_ of the room.",
+        { list: [
+          "_**Your color lives on your wrist**_, and you find it again on the silks.",
+          "_**Solo:**_ your light grows the more you move.",
+          "_**Together:**_ when dancers move near each other, their colors blend overhead.",
+          "_**Stay still too long**_ and your light slowly fades, nudging people to keep moving and mixing."
+        ] },
+        { img: { src: "images/danceclub_interaction1.jpg", r: "1515/621", alt: "Interaction sketch 1" }, w: "100%", caption: "Each dancer’s bracelet color appears in the space" },
+        { img: { src: "images/danceclub_interaction2.jpg", r: "1516/618", alt: "Interaction sketch 2" }, w: "100%", caption: "Groups of dancers blend their colors across the room" },
+        { img: { src: "images/danceclub_interaction3.jpg", r: "1428/586", alt: "Interaction sketch 3" }, w: "100%", caption: "Two people dancing together merge their colors on the silks above them" }
+      ] },
+      { label: "Technical Development", text: [
+        { h: "System" },
+        "Each bracelet runs on a _**QT Py ESP32-S3**_ microcontroller with an _**accelerometer**_ that measures how big a person’s movements are, a ring of _**NeoPixels**_ that glows in the wearer’s color, and a small _**LiPo battery**_. Bracelets sense _**nearby bracelets over Bluetooth**_, which tells the system when people are clustering together.",
+        "Movement and clustering data are sent wirelessly over _**Wi-Fi (OSC)**_ to a computer running _**TouchDesigner**_, where the visuals are generated in real time. The output is sent through _**MadMapper**_ to a projector and _**projection-mapped onto the waving fabric**_ overhead.",
+        { row: [{ src: "images/danceclub_system_diagram.jpg", r: "2219/837", alt: "DanceClub system diagram" }],
+          caption: "System diagram: bracelet hardware, wireless data, TouchDesigner, and projection onto the fabric" },
+        { h: "First Iteration" },
+        "Our first working prototype used _**breadboarded bracelets**_ streaming accelerometer data to simple _**color blobs coded in p5.js**_ on a laptop. Shaking or moving a board grew its color, letting us test the core loop of _**movement in, light out**_ before building anything wearable.",
+        { video: { src: "images/danceclub_iteration1.mp4", poster: "images/danceclub_iteration1_poster.jpg", r: "1280/720" },
+          caption: "First iteration: breadboard prototypes driving p5.js color blobs" },
+        { h: "Second Iteration" },
+        "For the second iteration, I moved the visuals from p5.js into _**TouchDesigner**_ and connected them to the QT Py boards, turning each dancer’s color into a _**fluid cloud**_ that reacts to their movement. I iterated on how the colors should behave: dancers whose colors _**merge and trade**_ as they move together, a point-cloud version we tested and moved away from, and fuller color forms that stay clearly separate when people are apart and gradually _**mute to gray**_ when two people stay close for too long.",
+        { video: { src: "images/danceclub_iteration2.mp4", poster: "images/danceclub_iteration2_poster.jpg", r: "900/920" }, w: "520px",
+          caption: "Second iteration: QT Py boards driving fluid TouchDesigner visuals" },
+        { h: "Bracelet Prototype" },
+        "We then soldered the electronics into _**compact, 3D printed round enclosures**_ about the size of a large watch face: the QT Py ESP32-S3, accelerometer, a _**16-LED NeoPixel ring**_, and a rechargeable battery, so each bracelet could glow in its wearer’s own color.",
+        { row: [{ src: "images/danceclub_bracelet_prototype.jpg", r: "1600/1200", alt: "Two DanceClub bracelet prototypes glowing blue and red" }],
+          caption: "3D printed bracelet prototypes with NeoPixel rings glowing in each wearer’s color" },
+        { h: "Final Demo" },
+        "In the final demo, dancers wearing the bracelets moved in front of the _**full-scale projection**_. Each person’s color appeared in the space, grew with their movement, and _**blended with the colors of the people they danced with**_."
+        ,
+        { video: { src: "images/danceclub_demo.mp4", poster: "images/danceclub_demo_poster.jpg", r: "1280/720" }, controls: true,
+          caption: "Final demo: dancers’ colors projected and blending in real time" }
+      ] },
+      { label: "Feedback & Iteration", text: [
+        "Critiques from peers and the teaching team shaped the direction of the final build:",
+        { quote: "“…think about whether you want the interaction to be _ambient_ or the _center of attention_, as these could lead to very different design directions.” — Teaching team" },
+        { quote: "“I think this being an ambient representation of the vibe (getting quiet or dimmer when people are chatting early in the night…) could be really cool!” — Peer" },
+        "These questions led us to separate the experience into a _**primary bracelet layer**_ that puts each person at the center of attention, and a _**secondary ambient layer**_ in the space that reflects the room as a whole. We continued to explore open questions such as _**what a comfortable, yet uncomfortable duration of time to dance with another person is**_, and how to give people _**flexibility and agency**_ to move away from an interaction."
+      ] }
+    ]
+  },
+  {
+    slug: "memori", title: "MeMori", year: "2026",
+    type: "Quiet Health Product Design @ UC Berkeley MDes (Team ABCK)",
+    role: "Team Design Project (Semester Long) · Physical Prototyping, Concept Developer, Creative Direction, User Researcher",
+    tools: "Design Research, Sketching, Storyboarding, User Flows, AI System Design, 3D Rendering",
+    summary: "A retro-inspired memory device with embedded local AI and an e-ink screen that helps families start the conversations they wish they had while a loved one’s memory fades.",
+    hero: { src: "images/memori_hero.jpg", r: "2000/1124", alt: "MeMori device render" },
+    cover: { src: "images/memori_hero.jpg", r: "2000/1124" },
+    sections: [
+      { label: "Behind the Name", text: [
+        "The name _**MeMori**_ brings together _**memory**_ and _**mori**_, a Latin verb meaning _**“to die,” “perish,” or “expire.”**_ MeMori is designed for families facing _**Alzheimer’s**_, a disease in which memories slowly fade, and the device acts as a _**memory keeper**_ that holds on to a loved one’s voice and stories so they are not lost. The name reflects both sides of that experience: the reality of loss, and the memories that can be kept."
+      ] },
+      { label: "Overview", text: [
+        { quote: "How might we use _**quietly healthy technology**_ to help families anticipate and navigate a loved one’s changing needs as their memory fades?" },
+        "MeMori is a _**quiet health**_ product designed for families caring for a loved one with _**Alzheimer’s or dementia**_. It combines _**retro, familiar interactions**_ with _**embedded AI and an e-ink screen**_ to spark conversations, facilitate understanding, and _**save memories between family members**_.",
+        "Designed with Joyce, Jack, and Ray (Team ABCK) for the UC Berkeley Master of Design program."
+      ] },
+      { label: "The Problem", text: [
+        "Through conversations with caregivers, we kept hearing the same tension. While a parent is still doing well, it feels _**awkward to ask what they would want**_. Later, when their memory has faded, families are left saying, _**“I wish I had asked earlier.”**_ The most important conversations are often the hardest ones to start."
+      ], stack: true, imgs: [
+        { src: "images/memori_problem_comic.jpg", r: "2368/1195", alt: "Problem comic", caption: "“Dad’s doing well. It feels awkward to ask what he’d want.” → “I wish I had asked him earlier…”" }
+      ] },
+      { label: "Ideation", text: [
+        "We framed our design principles around _**quietly healthy**_ technology: a _**safe place to initiate conversations**_, with a _**low cognitive load**_ for older users. To protect such personal stories, the AI runs on _**edge / local AI**_, keeping recordings on the device rather than in the cloud.",
+        "Our concept combined two familiar ideas: an _**“answering machine”**_ and a _**“memory capsule.”**_ Our moodboard paired _**retro elements and interactions**_, like tactile buttons, cassette-style cartridges, and rotary phones, _**within a modern look**_."
+      ], stack: true, imgs: [
+        { src: "images/memori_sketches1.jpg", r: "2641/1155", alt: "Ideation sketches", caption: "Ideation sketches exploring retro forms and interactions" },
+        { src: "images/memori_sketches2.jpg", r: "2558/1132", alt: "Ideation sketches", caption: "Form explorations for the device and its cartridge" }
+      ] },
+      { label: "Solution", text: [
+        "MeMori takes an _**asynchronous approach**_. The device gently prompts the user with a question on its e-ink screen, like _**“What is the place you miss the most?”**_, and they answer by recording their voice whenever they feel ready. Messages can be _**sent between devices**_, so a parent and child can trade stories, and the system can _**expand to other family members**_ over time.",
+        { img: { src: "images/memori_eink_animation.jpg", r: "2167/1105", alt: "E-ink idle animation" }, w: "100%", caption: "When idle, the e-ink screen shows slow, relaxing animations" }
+      ], stack: true, imgs: [
+        { src: "images/memori_storyboard.jpg", r: "2573/944", alt: "Storyboard", caption: "Asynchronous approach · Sending messages between devices · Expanding to family member use" },
+        { src: "images/memori_callout.jpg", r: "2457/1120", alt: "MeMori callout", caption: "E-ink screen, voice input, light strip, removable cartridge, and five buttons: Record, Play, Send, Back, Forward" }
+      ] },
+      { label: "Key Moments", text: [
+        { h: "1. Approach, Prompt, Record" },
+        "The user approaches the device, reads a prompt like _**“Where did you live when you grew up?”**_, and records their answer as memories come back.",
+        { h: "2. Sending and Receiving" },
+        "They press _**Send**_, and the message arrives on a family member’s device: _**“Grandpa Joe left a message for us!”**_",
+        { h: "3. End of Life" },
+        "Years later, the family finds the _**cartridge labeled “Grandpa Joe”**_ and plays it, hearing his voice and his stories again."
+      ], stack: true, imgs: [
+        { src: "images/memori_moment1.jpg", r: "2561/887", alt: "Key moment 1 storyboard", caption: "Key Moment 1: Approach, Prompt, Record" },
+        { src: "images/memori_moment2.jpg", r: "2550/860", alt: "Key moment 2 storyboard", caption: "Key Moment 2: Sending and Receiving" },
+        { src: "images/memori_moment3.jpg", r: "2612/881", alt: "Key moment 3 storyboard", caption: "Key Moment 3: End of Life" }
+      ] },
+      { label: "Technical Development", text: [
+        { h: "Physical Prototype" },
+        "To bring MeMori off the screen, we _**3D printed the enclosure and buttons**_ as a working-scale model. The body was finished with a coat of _**primer**_ followed by a _**dark gunmetal metallic spray paint**_, giving the print a brushed, vintage-electronics feel that matches the retro direction of our moodboard. The bright _**yellow Record button**_ stands apart from the black Play, Send, Back, and Forward keys, so the most important action is always the easiest one to find, and the screen shows a sample message: _**“Where I would like to live as I grow older.”**_",
+        { row: [
+            { src: "images/memori_prototype3.jpg", r: "1050/1400", alt: "Pressing a button on the MeMori prototype" },
+            { src: "images/memori_prototype1.jpg", r: "1050/1400", alt: "MeMori 3D printed prototype" },
+            { src: "images/memori_prototype2.jpg", r: "1050/1400", alt: "Close-up of the MeMori buttons and metallic finish" }
+          ],
+          caption: "3D printed prototype finished with primer and metallic spray paint" },
+        { h: "User Flow & AI System" },
+        "The _**user flow**_ keeps every action one button away. From an _**idle page with relaxing animations**_, Play opens the top of the inbox and Forward/Back move between messages. Record opens a live recording page, and Send delivers the message. The device returns to idle after a few seconds or minutes of inactivity.",
+        "Behind the screen, an _**AI backend**_ generates _**personalized questions and prompts**_ for each user. Using _**voice recognition**_, it detects whether a prompt was answered or ignored. Recorded answers are _**stored locally, synchronized**_ with family devices, and _**written to the cartridge**_. Both the user’s choices and their recorded answers _**train the AI**_ to curate better questions over time."
+      ], stack: true, imgs: [
+        { src: "images/memori_user_flow.jpg", r: "2443/792", alt: "MeMori user flow", caption: "User Flow" },
+        { src: "images/memori_ai_diagram.jpg", r: "2443/619", alt: "AI backend system diagram", caption: "AI Backend System Diagram" }
+      ] },
+      { label: "Lasting Impact", text: [
+        "MeMori is designed to outlast the device itself. Each cartridge becomes a _**family archive of voices and stories**_, a quiet way to understand a loved one’s wishes while they can still share them, and to _**keep their memories close**_ long after."
+      ], stack: true, imgs: [
+        { src: "images/memori_lasting_impact.jpg", r: "2000/1124", alt: "MeMori with memory cartridges" }
+      ] }
+    ]
+  },
   {
     slug: "fast-fashion", title: "Fast-Fashion", year: "2023",
     type: "Art + Tech Exhibition @ Gray Area San Francisco", tools: "TouchDesigner, P5.js, MadMapper",
@@ -522,6 +656,8 @@ const PROJECTS = [
       ]}
     ]
   },
+  /* ANALOG SAMPLER: hidden for now. To bring it back, delete this comment line
+     and the closing line at the end of the project (the one that says END ANALOG SAMPLER).
   {
     slug: "analog-sampler", title: "Analog Sampler", year: "2022",
     type: "Senior Design Project", tools: "Embedded Systems, Hardware Prototyping, PCB Design, Microcontroller Software Programming",
@@ -580,6 +716,7 @@ const PROJECTS = [
     ],
     cover: { src: "images/Analog_Sampler_Prototype_BW.png", c: "#8c8a84", r: "1454/1186" }
   }
+  END ANALOG SAMPLER */
 ];
 
 /* Creative Works: a simple page of smaller pieces, one after another.
@@ -968,7 +1105,7 @@ function blocks(list, rand) {
 }
 function renderMoodboard(p, next) {
   const rand = seeded(p.slug);
-  const meta = [["Project", p.code], ["Year", p.year], ["Type", p.type], ["Tools", p.tools]].filter(([, v]) => v);
+  const meta = [["Project", p.code], ["Year", p.year], ["Type", p.type], ["Role", p.role], ["Tools", p.tools]].filter(([, v]) => v);
   return `
     <section class="intro slim">
       <dl class="meta">${meta.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
@@ -1015,6 +1152,7 @@ function textBlock(b) {
   if (typeof b === "string") return `<p>${fmt(b)}</p>`;
   if (b.h) return `<div class="sec-sub">${fmt(b.h)}</div>`;
   if (b.img) return `<figure class="inline-fig rv${b.w ? " sized" : ""}"${b.w ? ` style="--fw:min(100%, ${esc(b.w)})"` : ""}>${figImg(b.img)}${b.caption ? `<figcaption class="img-cap">${fmt(b.caption)}</figcaption>` : ""}</figure>`;
+  if (b.video) return `<figure class="inline-row rv"${b.w ? ` style="--fw:min(calc(100vw - 48px), ${esc(b.w)})"` : ""}><video class="inline-vid" src="${esc(b.video.src)}"${b.video.poster ? ` poster="${esc(b.video.poster)}"` : ""} style="aspect-ratio:${esc(b.video.r || "16/9")}" autoplay muted loop playsinline${b.controls ? " controls" : ""}></video>${b.caption ? `<figcaption class="img-cap">${fmt(b.caption)}</figcaption>` : ""}</figure>`;
   if (b.row) return `<figure class="inline-row rv"><div class="row-imgs" style="grid-template-columns:${b.row.map((im) => ratio(im.r) + "fr").join(" ")}">${b.row.map(figImg).join("")}</div>${b.caption ? `<figcaption class="img-cap">${fmt(b.caption)}</figcaption>` : ""}</figure>`;
   if (b.quote) return `<p class="sec-quote">${fmt(b.quote)}</p>`;
   if (b.list) return `<ul class="sec-list">${b.list.map((t) => `<li>${fmt(t)}</li>`).join("")}</ul>`;
@@ -1024,7 +1162,7 @@ function renderProject(p) {
   const i = PROJECTS.indexOf(p);
   const next = PROJECTS[(i + 1) % PROJECTS.length];
   if (p.layout === "moodboard") return renderMoodboard(p, next);
-  const meta = [["Project", p.code], ["Year", p.year], ["Type", p.type], ["Tools", p.tools]].filter(([, v]) => v);
+  const meta = [["Project", p.code], ["Year", p.year], ["Type", p.type], ["Role", p.role], ["Tools", p.tools]].filter(([, v]) => v);
   const section = (id, label, text, imgs = []) => (text || imgs.length) ? `
     <div class="sec-col"><div class="sec-label" id="sec-${id}">${label}</div>
     ${text ? `<p class="sec-text">${fmt(text)}</p>` : ""}</div>
