@@ -251,6 +251,8 @@ strong { font-weight: 700; }
 video[data-hover] { object-fit: cover; background: #f1f1ef; cursor: pointer; }
 /* big picture at the top of a project page, same width as the video */
 .hero { width: min(100%, var(--hw, var(--video-w))); margin: 0 auto; }
+.hero-row .row-imgs { display: grid; gap: 12px; align-items: start; }
+.hero-row img { display: block; width: 100%; height: auto; }
 .hero + .video { margin-top: calc(var(--unit) * 6); }
 .hero img, .inline-fig img { display: block; width: 100%; height: auto; }
 .inline-fig.sized { margin-left: auto; margin-right: auto; }
@@ -387,11 +389,14 @@ const PROJECTS = [
   {
     slug: "danceclub", title: "DanceClub", year: "2026",
     type: "Tangible Wearables Project · Tangible User Interfaces @ UC Berkeley (Team of 5)",
-    role: "Team Design Project (Semester Long) · Technical Developer, Physical Prototyper, Software Visual Developer",
-    tools: "QT Py ESP32-S3, Accelerometer, NeoPixels, TouchDesigner, MadMapper, Projection Mapping",
+    role: "Team Design Project · Technical Developer, Physical Prototyper, Software Visual Developer",
+    tools: "Firmware Programming, NeoPixels, TouchDesigner, MadMapper, Projection Mapping",
     summary: "A wearable and spatial installation that turns movement on the dance floor into shared light and color, promoting human connection through movement.",
-    hero: { src: "images/danceclub_concept.jpg", r: "1590/1186", w: "720px", alt: "DanceClub concept sketches", caption: "Concept sketches: dancers' colors reflected onto silks overhead" },
-    cover: { src: "images/danceclub_concept.jpg", r: "1590/1186" },
+    heroRow: [
+      { src: "images/danceclub_photo4.jpg", r: "1873/2000", alt: "DanceClub bracelet glowing red, with its 3D printed lid" },
+      { src: "images/danceclub_photo3.jpg", r: "1761/2000", alt: "DanceClub bracelets glowing yellow, blue, and red" }
+    ],
+    cover: { src: "images/danceclub_photo4.jpg", r: "1873/2000" },
     sections: [
       { label: "Overview", text: [
         { quote: "How might we promote _**human connection through movement**_ in dance clubs?" },
@@ -410,9 +415,14 @@ const PROJECTS = [
           "_**Together:**_ when dancers move near each other, their colors blend overhead.",
           "_**Stay still too long**_ and your light slowly fades, nudging people to keep moving and mixing."
         ] },
-        { img: { src: "images/danceclub_interaction1.jpg", r: "1515/621", alt: "Interaction sketch 1" }, w: "100%", caption: "Each dancer’s bracelet color appears in the space" },
-        { img: { src: "images/danceclub_interaction2.jpg", r: "1516/618", alt: "Interaction sketch 2" }, w: "100%", caption: "Groups of dancers blend their colors across the room" },
-        { img: { src: "images/danceclub_interaction3.jpg", r: "1428/586", alt: "Interaction sketch 3" }, w: "100%", caption: "Two people dancing together merge their colors on the silks above them" }
+        { img: { src: "images/danceclub_concept.jpg", r: "1590/1186", alt: "DanceClub concept sketches" }, w: "380px",
+          caption: "Concept sketches: dancers’ colors reflected onto silks overhead" },
+        { row: [
+            { src: "images/danceclub_interaction1.jpg", r: "1515/621", alt: "Interaction sketch: each dancer’s color appears in the space" },
+            { src: "images/danceclub_interaction2.jpg", r: "1516/618", alt: "Interaction sketch: groups blend their colors" },
+            { src: "images/danceclub_interaction3.jpg", r: "1428/586", alt: "Interaction sketch: two dancers merge colors overhead" }
+          ], w: "640px",
+          caption: "Interactions: each color appears in the space · groups blend their colors · two dancers merge colors overhead" }
       ] },
       { label: "Technical Development", text: [
         { h: "System" },
@@ -430,13 +440,18 @@ const PROJECTS = [
           caption: "Second iteration: QT Py boards driving fluid TouchDesigner visuals" },
         { h: "Bracelet Prototype" },
         "We then soldered the electronics into _**compact, 3D printed round enclosures**_ about the size of a large watch face: the QT Py ESP32-S3, accelerometer, a _**16-LED NeoPixel ring**_, and a rechargeable battery, so each bracelet could glow in its wearer’s own color.",
-        { row: [{ src: "images/danceclub_bracelet_prototype.jpg", r: "1600/1200", alt: "Two DanceClub bracelet prototypes glowing blue and red" }],
+        { img: { src: "images/danceclub_bracelet_prototype.jpg", r: "1600/1200", alt: "Two DanceClub bracelet prototypes glowing blue and red" }, w: "340px",
           caption: "3D printed bracelet prototypes with NeoPixel rings glowing in each wearer’s color" },
         { h: "Final Demo" },
         "In the final demo, dancers wearing the bracelets moved in front of the _**full-scale projection**_. Each person’s color appeared in the space, grew with their movement, and _**blended with the colors of the people they danced with**_."
         ,
         { video: { src: "images/danceclub_demo.mp4", poster: "images/danceclub_demo_poster.jpg", r: "1280/720" }, controls: true,
-          caption: "Final demo: dancers’ colors projected and blending in real time" }
+          caption: "Final demo: dancers’ colors projected and blending in real time" },
+        { row: [
+            { src: "images/danceclub_photo1.jpg", r: "2000/1883", alt: "Final DanceClub bracelets glowing red and yellow" },
+            { src: "images/danceclub_photo2.jpg", r: "2000/1938", alt: "Final DanceClub bracelets glowing yellow and blue" }
+          ],
+          caption: "Final bracelets: 3D printed enclosures with diffused tops, a removable lid, and a fabric strap" }
       ] },
       { label: "Feedback & Iteration", text: [
         "Critiques from peers and the teaching team shaped the direction of the final build:",
@@ -449,7 +464,7 @@ const PROJECTS = [
   {
     slug: "memori", title: "MeMori", year: "2026",
     type: "Quiet Health Product Design @ UC Berkeley MDes (Team ABCK)",
-    role: "Team Design Project (Semester Long) · Physical Prototyping, Concept Developer, Creative Direction, User Researcher",
+    role: "Team Design Project · Physical Prototyping, Concept Developer, Creative Direction, User Researcher",
     tools: "Design Research, Sketching, Storyboarding, User Flows, AI System Design, 3D Rendering",
     summary: "A retro-inspired memory device with embedded local AI and an e-ink screen that helps families start the conversations they wish they had while a loved one’s memory fades.",
     hero: { src: "images/memori_hero.jpg", r: "2000/1124", alt: "MeMori device render" },
@@ -1153,7 +1168,7 @@ function textBlock(b) {
   if (b.h) return `<div class="sec-sub">${fmt(b.h)}</div>`;
   if (b.img) return `<figure class="inline-fig rv${b.w ? " sized" : ""}"${b.w ? ` style="--fw:min(100%, ${esc(b.w)})"` : ""}>${figImg(b.img)}${b.caption ? `<figcaption class="img-cap">${fmt(b.caption)}</figcaption>` : ""}</figure>`;
   if (b.video) return `<figure class="inline-row rv"${b.w ? ` style="--fw:min(calc(100vw - 48px), ${esc(b.w)})"` : ""}><video class="inline-vid" src="${esc(b.video.src)}"${b.video.poster ? ` poster="${esc(b.video.poster)}"` : ""} style="aspect-ratio:${esc(b.video.r || "16/9")}" autoplay muted loop playsinline${b.controls ? " controls" : ""}></video>${b.caption ? `<figcaption class="img-cap">${fmt(b.caption)}</figcaption>` : ""}</figure>`;
-  if (b.row) return `<figure class="inline-row rv"><div class="row-imgs" style="grid-template-columns:${b.row.map((im) => ratio(im.r) + "fr").join(" ")}">${b.row.map(figImg).join("")}</div>${b.caption ? `<figcaption class="img-cap">${fmt(b.caption)}</figcaption>` : ""}</figure>`;
+  if (b.row) return `<figure class="inline-row rv"${b.w ? ` style="--fw:min(calc(100vw - 48px), ${esc(b.w)})"` : ""}><div class="row-imgs" style="grid-template-columns:${b.row.map((im) => ratio(im.r) + "fr").join(" ")}">${b.row.map(figImg).join("")}</div>${b.caption ? `<figcaption class="img-cap">${fmt(b.caption)}</figcaption>` : ""}</figure>`;
   if (b.quote) return `<p class="sec-quote">${fmt(b.quote)}</p>`;
   if (b.list) return `<ul class="sec-list">${b.list.map((t) => `<li>${fmt(t)}</li>`).join("")}</ul>`;
   return "";
@@ -1172,7 +1187,8 @@ function renderProject(p) {
       <dl class="meta">${meta.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
       <div><h1 class="title">${esc(p.title)}</h1><div class="body">${p.summary ? `<p>${fmt(p.summary)}</p>` : ""}</div></div>
     </section>
-    ${p.hero ? `<figure class="hero" style="margin-block:0;${p.hero.w ? `--hw:${esc(p.hero.w)}` : ""}">${figImg(p.hero)}${p.hero.caption ? `<figcaption class="img-cap">${fmt(p.hero.caption)}</figcaption>` : ""}</figure>${p.video && p.video.src ? videoBlock(p.video) : ""}`
+    ${p.heroRow ? `<figure class="hero hero-row" style="margin-block:0"><div class="row-imgs" style="grid-template-columns:${p.heroRow.map((im) => ratio(im.r) + "fr").join(" ")}">${p.heroRow.map(figImg).join("")}</div>${p.heroCaption ? `<figcaption class="img-cap">${fmt(p.heroCaption)}</figcaption>` : ""}</figure>` : ""}
+    ${p.heroRow ? "" : p.hero ? `<figure class="hero" style="margin-block:0;${p.hero.w ? `--hw:${esc(p.hero.w)}` : ""}">${figImg(p.hero)}${p.hero.caption ? `<figcaption class="img-cap">${fmt(p.hero.caption)}</figcaption>` : ""}</figure>${p.video && p.video.src ? videoBlock(p.video) : ""}`
       : p.video ? videoBlock(p.video) : `<div class="rows"><div class="row one">${item(p.cover, { cap: p.title, w: 62 })}</div></div>`}
     ${p.note ? `<div class="sec-col"><p class="fine note rv">${fmt(p.note)}</p></div>` : ""}
     ${p.sections ? p.sections.map((sc) => `
