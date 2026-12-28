@@ -1059,13 +1059,46 @@ function endIntro(skip) {
 /* clicking, scrolling, swiping or pressing a key during the intro skips straight to the projects */
 function hideSplash() { endIntro(true); }
 window.addEventListener("wheel", (e) => { if (splashOn && e.deltaY > 0) hideSplash(); }, { passive: true });
-let touchY = null;
-window.addEventListener("touchstart", (e) => { touchY = e.touches[0].clientY; }, { passive: true });
+let touchY = null;   /* only a swipe that starts while the name is showing skips it */
+window.addEventListener("touchstart", (e) => { touchY = splashOn ? e.touches[0].clientY : null; }, { passive: true });
 window.addEventListener("touchmove", (e) => { if (splashOn && touchY !== null && Math.abs(touchY - e.touches[0].clientY) > 12) hideSplash(); }, { passive: true });
 window.addEventListener("keydown", (e) => {
   if (splashOn && ["ArrowDown", "PageDown", " ", "Enter", "End", "Escape"].includes(e.key)) { e.preventDefault(); hideSplash(); }
 });
 splash.addEventListener("click", hideSplash);
+
+/* pulling up past the top of a page goes back: from a project to the homepage,
+   and from the homepage to the opening screen with your name */
+let pull = 0, pullT = 0, pullCool = 0, topSince = performance.now();
+/* only count a pull after resting at the top for a moment, so scrolling up fast doesn't send you back by accident */
+window.addEventListener("scroll", () => { if (scrollY > 0) topSince = Infinity; else if (topSince === Infinity) topSince = performance.now(); }, { passive: true });
+function replayIntro() {
+  if (rack) rack.enter("wait");
+  splash.classList.add("fading"); splash.style.setProperty("--fade", "600ms");
+  showSplash();
+  requestAnimationFrame(() => requestAnimationFrame(() => splash.classList.remove("fading")));
+  clearTimeout(introTimer);
+  introTimer = setTimeout(() => endIntro(false), 3500);   /* hold the name, then fade back into the covers */
+}
+function pullUp(amount) {
+  const now = performance.now();
+  if (splashOn || now < pullCool || scrollY > 0 || now - topSince < 350) return;
+  if (isHome()) { const st = document.getElementById("strip"); if (st && st.scrollLeft > 2) return; }   /* first slide the row back to the start */
+  if (now - pullT > 450) pull = 0;
+  pullT = now; pull += amount;
+  if (pull < 140) return;
+  pull = 0; pullCool = now + 1200;
+  if (isHome()) replayIntro(); else location.hash = "#home";
+}
+window.addEventListener("wheel", (e) => { if (e.deltaY < 0) pullUp(-e.deltaY); }, { passive: true });
+let pullY = null, pulled = false;
+window.addEventListener("touchstart", (e) => { pullY = e.touches[0].clientY; pulled = false; }, { passive: true });
+window.addEventListener("touchmove", (e) => {
+  if (pullY === null || pulled || splashOn) return;
+  const dy = e.touches[0].clientY - pullY;
+  if (dy > 90 && scrollY <= 0) { pulled = true; pull = 140; pullT = performance.now(); pullUp(1); }
+}, { passive: true });
+window.addEventListener("keydown", (e) => { if (!splashOn && ["ArrowUp", "PageUp", "Home"].includes(e.key) && scrollY <= 0) pullUp(200); });
 
 /* ---------- home: a row of project covers ----------
    Covers keep their own shape at one shared height. Slide with a trackpad, a mouse wheel,
@@ -1088,7 +1121,7 @@ function makeRack() {
   }
   /* mouse wheel up/down slides the row sideways */
   const onWheel = (e) => {
-    if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && strip.scrollWidth > strip.clientWidth) { strip.scrollLeft += e.deltaY; e.preventDefault(); }
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && strip.scrollWidth > strip.clientWidth && !(e.deltaY < 0 && strip.scrollLeft <= 0)) { strip.scrollLeft += e.deltaY; e.preventDefault(); }
   };
   strip.addEventListener("wheel", onWheel, { passive: false });
   /* drag with the mouse to slide; a drag never counts as a click */
